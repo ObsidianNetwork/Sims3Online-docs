@@ -2,7 +2,7 @@
 
 Public documentation for **Sims3Online**, an experimental multiplayer project for *The Sims 3*.
 
-This repository publishes the public documentation site at [https://obsidiannetwork.github.io/Sims3Online-docs/](https://obsidiannetwork.github.io/Sims3Online-docs/) using MkDocs Material.
+This repository publishes the public documentation site at [https://wiki.sims3online.dev](https://wiki.sims3online.dev) using MkDocs Material.
 Documentation source changes are maintained in [`ObsidianNetwork/Sims3Online`](https://github.com/ObsidianNetwork/Sims3Online) and mirrored here for public hosting.
 
 > **Naming compatibility note:** The project is branded **Sims3Online**. Solution, project, assembly, namespace, and environment identifiers (`SimsOnline.sln`, `SimsOnlineServerHostMod`, `SimsOnline.Client`, `SimsOnline.Protocol`, `SIMSONLINE_*`) retain `SimsOnline*` for compatibility.
