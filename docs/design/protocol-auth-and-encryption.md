@@ -1,10 +1,12 @@
 # Design proposal: protocol authentication and encryption
 
-**Status: proposal. Nothing on this page is implemented.** Today the public line protocol has no
-authentication and no encryption ([security](../security.md)); a non-loopback `--listen` is
-unauthenticated ([server options](../guides/server-options.md)). This page designs the two steps
-between that state and a server that strangers may reach, so each step has a bounded scope, a
-named threat model, and acceptance tests before any code lands.
+**Status: Milestone 1 implemented; Milestone 2 remains a proposal.** Milestone 1 join-token
+authentication, pre-auth bounds, CIDR allow/deny filtering, closed refusal tokens, launcher/client/server
+env-var wiring, and `--no-fork` cleanroom friend-kit verification are implemented behind opt-in server
+settings (off by default on loopback so local development flows stay byte-identical). Post-handshake
+traffic remains **cleartext TCP** until Milestone 2 lands ([security](../security.md)). This page
+documents both the implemented Milestone 1 contract and the Milestone 2 design for hardened open
+public servers.
 
 Scope: the **public client-to-server channel** only (line-v1 over TCP; the JSON oracle is a
 development tool and stays loopback-only). The controller-to-game bridge, the SimLink rings and
@@ -156,7 +158,19 @@ localise; it maps the token to its own message and falls back to a generic one f
 token. A refusal never reveals which part of the credential was wrong. Operators see the precise
 cause (token label, address, rule) in a server log line.
 
-### Milestone 1 acceptance
+### Milestone 1 implementation and operator runbook
+
+Implemented across `SimsOnline.Protocol/JoinTokenAuth.cs`, `DedicatedServer/` (`SessionConfig.cs`,
+`Network/ClientListenerServer.cs`, `Network/ConnectionAccessGuard.cs`), `SimsOnline.Client/Program.cs`,
+`rust/sims3online_launcher/`, and `scripts/tester_kit.py`:
+
+- **Token derivation and wire handshake:** `HELLO|<version>|...,auth=hmac1` -> `CHALLENGE|<version>|<64-hex-nonce>` -> `AUTH|<16-hex-token-id>|<64-hex-hmac>` -> `WELCOME|<version>|<epoch>|<caps>` (or closed `ERR|0|hello_rejected|HELLO|<hex detail>`). Raw invite tokens never traverse the wire, command-line arguments from the launcher, UI config JSON, or logs; the launcher passes secrets strictly via `SIMSONLINE_JOIN_TOKEN`.
+- **Issuing a token:** generate 16–128 URL-safe random characters (`A–Z`, `a–z`, `0–9`, `.`, `_`, `-`, `~`) from an OS CSPRNG. Single-token hosts set `SIMSONLINE_JOIN_TOKEN`; multi-friend hosts store one invite (or pre-derived `token_id:verify_key` verifier line) per line in a file passed via `--join-tokens-file` / `SIMSONLINE_JOIN_TOKENS_FILE` (or launcher `--tokens-file`).
+- **Rotating or revoking a token:** write the updated tokens file to a temporary path in the same directory and atomically replace the live `--join-tokens-file`. New connections immediately authenticate against the updated file without restarting the server; revoked tokens fail uniformly with `auth_failed`.
+- **Cleanroom beta distribution:** `python scripts/tester_kit.py build --no-fork` bundles `sims3online_launcher.exe`, `client/`, `server/`, the cleanroom host mod, and `BETA-README.md` with zero EA assemblies and enforces `ea_check` automatically.
+- **Security boundary reminder:** Milestone 1 protects admission and prevents passive replay of handshakes, **not** post-handshake confidentiality or active MITM tampering. Keep beta play on a private VPN (such as Tailscale) or trusted LAN until Milestone 2 encrypted transport lands ([security](../security.md)).
+
+### Milestone 1 acceptance criteria
 
 - A server with auth disabled is byte-identical to today on the wire; the existing handshake and
   `PublicLineCodecTests` pass unchanged.

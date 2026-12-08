@@ -6,19 +6,32 @@
 
 ```powershell
 python scripts/tester_kit.py build --help
+python scripts/tester_kit.py build --no-fork
 python scripts/tester_kit.py build --fork-builder
 python scripts/tester_kit.py verify
 python scripts/tester_kit.py check
 python scripts/tester_kit.py list
 ```
 
-`build` accepts `--no-mod-build`, `--no-publish`, `--no-fork`, `--fork-builder`, `--no-loader`, `--simlink <path>`, and `--loader <path>`. `install-box` requires `--box` and optionally accepts `--kit`, `--template`, `--player`, `--sim`, and `--server`. Use `python scripts/tester_kit.py --help` for the current full argument spelling.
+`build` accepts `--no-mod-build`, `--no-publish`, `--no-fork`, `--fork-builder`, `--launcher <path>`, `--include-launcher`, `--no-launcher`, `--no-launcher-build`, `--include-server`, `--no-server`, `--no-loader`, `--simlink <path>`, and `--loader <path>`. `install-box` requires `--box` and optionally accepts `--kit`, `--template`, `--player`, `--sim`, and `--server`. Use `python scripts/tester_kit.py --help` for the current full argument spelling.
+
+## Cleanroom `--no-fork` beta kit
+
+`python scripts/tester_kit.py build --no-fork` builds a self-contained cleanroom friend kit with **zero EA binaries, gameplay assemblies, or EA-derived fork packages**:
+
+- `sims3online_launcher.exe` — local browser UI (`http://127.0.0.1:38420`) and CLI for preflight checks, hosting, joining, and Milestone 1 join-token management.
+- `client/` — self-contained `SimsOnline.Client.exe`.
+- `server/` — self-contained `SimsOnline.DedicatedServer.exe`.
+- `mods/Packages/SimsOnlineServerHostMod.package`, `mods/Packages/zz-SimsOnlineNoIntro.package`, `mods/Resource.cfg`, and `game-bin/SimLink.asi` (plus optional `game-bin/wininet.dll`).
+- `BETA-README.md` — generated Milestone 1 quickstart covering hosting and joining with `SIMSONLINE_JOIN_TOKEN` / `--tokens-file`, refusal codes, cleartext post-handshake security scope, and `uninstall.ps1` rollback.
+
+Whenever `--no-fork` or `--fork-builder` omits the fork package, `build` automatically runs `ea_check` before zipping and aborts if any `ea-derived` entry, game assembly, extra DBPF package, or proprietary guard violation is present.
 
 ## Provenance and verification
 
-A kit manifest records a hash and byte size for each file, together with provenance information. `verify` detects missing, changed, and extra files. `check` additionally tests the kit for EA-derived files. These checks do not establish redistribution permission for third-party software or game-reference material.
+A kit manifest records a hash and byte size for each file, together with provenance information (`ours`, `generated`, `third-party`, or `ea-derived`). `verify` detects missing, changed, and extra files. `check` additionally runs `ea_check` to verify the kit holds no EA-derived files, game script assemblies, stray DBPF packages, or leaked secrets. These checks do not establish redistribution permission for third-party software or game-reference material.
 
-The default build may include the gameplay fork package, which is game-derived. `--fork-builder` substitutes a builder path instead; the kit's builder mode requires the recipient to use their own game inputs. Users must supply their own legally acquired Sims 3 assemblies or stubs. Do not send a kit until the legal and third-party dependency review is complete.
+The default build (without `--no-fork` or `--fork-builder`) includes the host's gameplay fork package, which is game-derived and for local host proof only. `--no-fork` ships only cleanroom components; `--fork-builder` substitutes a local builder path instead, requiring the recipient to use their own legally acquired Sims 3 game inputs. Do not distribute a kit until the legal and third-party dependency review is complete.
 
 ## Host-side proof
 
@@ -60,7 +73,7 @@ prove a real installation or network join.
 ## Safety boundaries
 
 - Do not use a valuable personal save or profile as the test target.
-- Do not include game files, saves, credentials, or telemetry DSNs.
+- Do not include game files, saves, join tokens, credentials, or telemetry DSNs.
 - Keep bridge-admin endpoints local to the host; a remote player uses the client session endpoint only.
 - Keep the installed package and generated archive outside Git unless release authorization and provenance are clear.
 

@@ -13,6 +13,15 @@ The project does not define one global environment-variable registry. The entrie
 | `SIMSONLINE_CLIENT_ATTACH_PID` | Client controller; default attach PID when it parses as a positive integer. An explicit `--client-attach-pid` takes precedence. |
 | `SIMSONLINE_JOIN_REUSE=0` | `HeadlessSims3Host`; disables reuse of an unchanged join-world checkpoint. Default is reuse enabled. |
 
+## Authentication and access control (Milestone 1)
+
+| Variable | Consumer and behavior |
+|---|---|
+| `SIMSONLINE_JOIN_TOKEN` | `SimsOnline.DedicatedServer`, `SimsOnline.Client`, and `sims3online_launcher`; supplies the Milestone 1 join-token secret via environment instead of command-line arguments so it stays out of process lists and logs. Must be 16–128 URL-safe characters (`A–Z`, `a–z`, `0–9`, `.`, `_`, `-`, `~`). |
+| `SIMSONLINE_JOIN_TOKENS_FILE` | `SimsOnline.DedicatedServer`; path to a reloadable multi-invite tokens file (one plaintext token or `token_id:verify_key` verifier record per line; `#` comments allowed). |
+| `SIMSONLINE_ALLOW_CIDR` | `SimsOnline.DedicatedServer`; comma-separated IP/CIDR ranges allowed to connect before handshake parsing (empty allows any address unless denied). |
+| `SIMSONLINE_DENY_CIDR` | `SimsOnline.DedicatedServer`; comma-separated IP/CIDR ranges refused at accept (checked before allowlist). |
+
 ## Replication and authority switches
 
 | Variable | Accepted setting | Effect |

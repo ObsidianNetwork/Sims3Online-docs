@@ -16,6 +16,10 @@
 | `--connect-timeout <seconds>` | 30 | Connection/handshake timeout. |
 | `--claim-sim <id>` | None | Request a Sim claim after role setup. |
 | `--authority-gate <off|observe|enforce>` | Environment setting or policy default | Client-side authority policy mode; it does not grant server authority. |
+| `--join-token <token>` | `SIMSONLINE_JOIN_TOKEN`, if set | Milestone 1 join-token secret (16–128 URL-safe characters) for HMAC-SHA-256 `CHALLENGE`/`AUTH` handshakes. Prefer `SIMSONLINE_JOIN_TOKEN` or `--join-token-file` so the secret does not appear in process lists. |
+| `--join-token-file <path>` | None | Read the join token from a UTF-8 file (first non-empty, non-comment line; takes precedence over `SIMSONLINE_JOIN_TOKEN`). |
+
+When using `sims3online_launcher`, pass `--token-file <path>`, `--token <value>`, `--save-token`, or set `SIMSONLINE_JOIN_TOKEN` on `sims`, `join`, and `host` (plus `--tokens-file <path>` on `host`). The launcher authenticates roster queries over the same challenge-response handshake and forwards the invite secret to `SimsOnline.Client` and `SimsOnline.DedicatedServer` strictly via `SIMSONLINE_JOIN_TOKEN`.
 
 ## Local mirror
 

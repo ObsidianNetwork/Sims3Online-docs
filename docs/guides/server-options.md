@@ -9,7 +9,7 @@ These are options parsed by `SessionConfig.FromArgs` in `DedicatedServer/Session
 | `--ts3 <path>` | Standard Windows game install location | Select local game executable. |
 | `--save <name>` | `SimsOnlineModTempWorld.sims3` | Save loaded for the server session. |
 | `--checkpoint-save <name>` | `SIMSONLINE_CHECKPOINT_SAVE`, if set | Target save used by checkpoint configuration. |
-| `--listen <address:port>` | `127.0.0.1:34019` | Public session listener. Non-loopback binding is unauthenticated. |
+| `--listen <address:port>` | `127.0.0.1:34019` | Public session listener. Non-loopback binding stays unauthenticated unless `--join-token`, `--join-tokens-file`, `SIMSONLINE_JOIN_TOKEN`, or `SIMSONLINE_JOIN_TOKENS_FILE` is configured. |
 | `--host-bridge <endpoint>` | `memory:TS3W` | Local host bridge transport. |
 | `--host-timeout-seconds <n>` | 120 seconds | Timeout for host bridge operations. |
 | `--player-command-timeout-seconds <n>` | 10 seconds | Default player-paced command timeout (`SessionConfig.DefaultPlayerCommandTimeout`). |
@@ -17,6 +17,23 @@ These are options parsed by `SessionConfig.FromArgs` in `DedicatedServer/Session
 | `--attach-pid <pid>` | None | Identify the existing process for attach mode. |
 | `--ts3-sandboxie-box <name>` | None | Launch the game in the named Windows sandbox. |
 | `--ts3-sandboxie-start <path>` | None | Override the Sandboxie launcher. |
+
+## Authentication and access control (Milestone 1)
+
+Milestone 1 join-token authentication is opt-in and off by default so loopback development stays unchanged. Prefer `SIMSONLINE_JOIN_TOKEN` or `--join-tokens-file` over passing `--join-token` on the command line so secrets never appear in process lists or shell history.
+
+| Option | Default | Effect |
+|---|---|---|
+| `--join-token <token>` | `SIMSONLINE_JOIN_TOKEN`, if set | Require HMAC-SHA-256 challenge-response authentication for one invite token (16–128 URL-safe characters). |
+| `--join-tokens-file <path>` | `SIMSONLINE_JOIN_TOKENS_FILE`, if set | Load one or more invite records from a file (one token or `token_id:verify_key` entry per line; supports atomic file replacement for revocation/rotation without restart). |
+| `--allow-cidr <cidr[,...]>` | `SIMSONLINE_ALLOW_CIDR`, if set | Comma-separated or repeated IP/CIDR allowlist checked at TCP accept. |
+| `--deny-cidr <cidr[,...]>` | `SIMSONLINE_DENY_CIDR`, if set | Comma-separated or repeated IP/CIDR denylist checked before the allowlist. |
+| `--rate-limit-exempt-cidr <cidr[,...]>` | None | IP/CIDR ranges exempt from per-IP handshake failure backoff (for example shared NAT or trusted VPN gateways). |
+| `--reply-on-address-deny` | Off (silent close) | Send `ERR|0|hello_rejected|HELLO|<hex:not_allowed>` before closing connections denied by CIDR policy. |
+| `--max-clients <n>` | Listener default | Maximum concurrent authenticated clients (`server_full` once reached). |
+| `--max-pending-auth <n>` | Listener default | Global cap on concurrent unauthenticated pre-`WELCOME` sockets. |
+| `--max-pending-auth-per-ip <n>` | Listener default | Per-address cap on concurrent unauthenticated pre-`WELCOME` sockets. |
+| `--handshake-timeout-ms <ms>` | Listener default | Deadline in milliseconds from TCP accept to `WELCOME`. |
 
 ## Diagnostics and state
 
