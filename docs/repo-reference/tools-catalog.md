@@ -1,13 +1,13 @@
 # Tools directory catalog
 
-`git ls-files tools` reports 244 tracked files across test kits, native/managed analysis, interop experiments, research helpers, Command Center, and local infrastructure. This is not a single installable product; dependencies and side effects vary. This catalog intentionally omits internal agent/coordination harness material. Read each tool's README, module docstring and current help before use.
+`git ls-files tools` reports 247 tracked files across test kits, native/managed analysis, interop experiments, research helpers, Command Center, and local infrastructure. This is not a single installable product; dependencies and side effects vary. This catalog intentionally omits internal agent/coordination harness material. Read each tool's README, module docstring and current help before use.
 
 ## Main groups
 
 | Group | Tracked files | Purpose and boundaries |
 |---|---:|---|
 | `tools/native_observatory/` | 90 | Evidence contracts, inventory, static analysis, anchor mapping, campaign orchestration, archive assembly/publication, comparisons and toolchain bootstrap. See [native-observatory reference](native-observatory-reference.md). |
-| `tools/command_center/` | 23 | Read-only loopback mission-control dashboard, CLI, Streamable HTTP/stdio MCP server, plugin registry (`plugins.py`), and A/B Comparison Studio (`ab_studio.py`). |
+| `tools/command_center/` | 26 | Read-only loopback mission-control dashboard, CLI, Streamable HTTP/stdio MCP server, plugin registry (`plugins.py`), A/B Comparison Studio (`ab_studio.py`), and standalone Review Studio (`/studio/`). |
 | `tools/colab_offload/` | 21 | Bounded source-contract and analysis helpers, synthetic fixtures and config validation. `ghidra_to_rust_colab.py` may contact a configured remote endpoint and handles private research material. Its compiler gate proves syntax/layout checks, not behavioral equivalence. |
 | `tools/decompile_lane/` | 19 | Experimental decompilation/recompilation adapters, worker/job helpers, candidate verification and benchmarks; configuration files name optional backends. Not a general-purpose decompiler service or proof of behavior. |
 | `tools/tester_kit/` | 14 | Friend-side install/join/uninstall/log-collection scripts, command wrappers and fork-builder project. README states it is local test tooling, not a player distribution. |
