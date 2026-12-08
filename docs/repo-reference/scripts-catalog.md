@@ -1,6 +1,6 @@
 # Scripts catalog
 
-`git ls-files scripts` reports 319 tracked files: command-line entry points, libraries, tests, PowerShell helpers and fixtures. Most Python tests follow `<module>_test.py`; many files exercise code rather than define separate user commands. This page groups the tracked scripts by function and documents the safest front doors, not every internal helper as a supported CLI.
+`git ls-files scripts` reports 321 tracked files: command-line entry points, libraries, tests, PowerShell helpers and fixtures. Most Python tests follow `<module>_test.py`; many files exercise code rather than define separate user commands. This page groups the tracked scripts by function and documents the safest front doors, not every internal helper as a supported CLI.
 
 ## Maintained entry points
 
@@ -27,7 +27,7 @@ Help was successfully checked for `scripts/dev.py`, `scripts/scenarios.py`, and 
 | Area | Representative tracked files | Typical inputs and outputs |
 |---|---|---|
 | Build, packaging and local distribution | `dev.py`, `check-mod-compile.ps1`, `make-mod.ps1`, `make-probe.ps1`, `probe_compiler.py`, `build-presentation-module.ps1`, `bootstrap-client-prefix.ps1`, `sidecar.py`, `fork_builder.py`, `nofork_hook_sync.py`, `tester_kit.py`, `refpack.py`, `install_nointro.py`, `mod_sources.py` | Source, SDK/compiler installations and locally supplied game paths; build products, manifests or local packages. Keep generated binaries and game-derived data out of source control. |
-| Stack, clients and scenarios | `stackctl.py`, `scenarios.py`, `simctl.py`, `client_pick.py`, `rig_cargo.py`, `rig_build.py` | Local stack settings, scenario JSON, run state and client identifiers; status/logs, verdicts and local helper output. |
+| Stack, clients and scenarios | `stackctl.py`, `scenarios.py`, `simctl.py`, `client_pick.py`, `rig_cargo.py`, `rig_build.py`, `rig_run.py` | Local stack settings, scenario JSON, run state and client identifiers; status/logs, verdicts and local helper output. |
 | Bridge, protocol and stream inspection | `bridgectl.py`, `bridge-health.py`, `bridge_record_replies.py`, `ring_peek.py`, `stream_log.py`, `stream_gaps.py`, `stream_kinds.py`, `transport_latency_report.py` | Bridge replies, streams and local captures; decoded state, regression diffs, gap and latency reports. Some commands connect to a process. |
 | Presentation, routing and multiplayer comparison | `compare_client.py`, `motion_watch.py`, `presentation_compare.py`, `town_posture_census.py`, `town_posture_interest.py`, `town_posture_watch.py`, `presentation_reload.py`, `late_join.py`, `route_continuity.py`, `replay_check.py`, `join_fingerprint.py` | Scenario run folders and client/server observations; motion, replay, join and route diagnostics. |
 | Diagnostics and performance | `crash_catch.py`, `crash_ledger.py`, `proc_timeline.py`, `run_watchdog.py`, `gc_heap.py`, `gc_watch.py`, `pump_ms.py`, `machine_load.py`, `telemetry.py`, `syncmon.py`, `tune.py`, `sweep.py` | Process/log/timing observations and tuning values; event timelines, crash summaries, CPU/GC/pump measurements or experiment results. Captures may expose private machine data. |
@@ -41,6 +41,7 @@ Tests appear beside many modules, including `scenarios_test.py`, `stackctl_pid_t
 ## Notable behavior and limits
 
 - `scripts/scenarios.py` interprets a command DSL (`act:`, `sleep:`, `until:`, `hud:`, `capture:`); it needs a compatible local game stack to execute. The JSON catalog documents all definitions.
+- `scripts/ts3_view.py` captures server and client game windows on Windows and Linux X11 (`shot --out <dir>` saves one PNG per discovered Wine-prefix window via `xprop` and ImageMagick `import`).
 - `scripts/tester_kit.py verify` reads a kit folder and compares manifest inventory, size and hashes; `check` adds provenance/EA-derived-file checks. `build` and `install-box` mutate local outputs or install in a sandbox.
 - `check_docs.py` accepts `--anchors`, `--strict`, `--json` and optional paths. `--strict` elevates stale path mentions; `--anchors` verifies heading fragments.
 - `doc_gaps.py` counts a script as documented when any page under `docs/`, the root README or a directory README names its file, and a `tools/` package when its directory is named. Only scripts with a command line are counted. `--stale-days N` sets how far a page may trail its newest named source (default 14); the stale list is skipped in a shallow clone. Exit 1 only with `--fail-new` (the branch adds an undocumented tool) or `--strict` (any gap).
