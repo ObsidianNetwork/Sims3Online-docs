@@ -92,16 +92,16 @@ before using the aggregate. These representative current `*_test.py` modules und
 | Build and developer command helpers | `build_slot_test.py`, `dev_test.py`, `dotnet_warnings_test.py`, `fork_builder_test.py`, `install_nointro_test.py`, `mod_catch_test.py`, `mod_sources_test.py`, `monohost_test.py`, `reference_assembly_test.py`, `refpack_test.py` |
 | Bridge, sidecar, and transport | `bridgectl_test.py`, `bridge_record_replies_test.py`, `sidecar_test.py`, `simlink_offline_gates_test.py` |
 | Documentation and source paths | `check_docs_test.py`, `doc_paths_test.py`, `doc_refs.py` (helper), `scenarios_test.py` |
-| Client input and integration probes | `client_pick_test.py`, `compare_client_test.py`, `probe_check_test.py`, `stackctl_checkpoint_gate_test.py`, `town_posture_census_test.py`, `town_posture_interest_test.py`, `town_posture_watch_test.py`, `probe_social_session_test.py`, `join_fingerprint_test.py`, `join_race_watch_test.py`, `simctl_test.py`, `tester_kit_test.py` |
-| State, saves, and DBPF tooling | `dbpf_grep_test.py`, `dbpf_layout_test.py`, `household_read_test.py`, `inventory_diff_test.py`, `object_diff_test.py`, `persist_cycle_test.py`, `saves_test.py` |
+| Client input and integration probes | `client_pick_test.py`, `compare_client_test.py`, `probe_check_test.py`, `stackctl_checkpoint_gate_test.py`, `town_posture_census_test.py`, `town_posture_interest_test.py`, `town_posture_watch_test.py`, `probe_social_session_test.py`, `join_fingerprint_test.py`, `simctl_test.py`, `tester_kit_test.py` |
+| State, saves, and DBPF tooling | `dbpf_grep_test.py`, `dbpf_layout_test.py`, `household_read_test.py`, `object_diff_test.py`, `persist_cycle_test.py`, `saves_test.py` |
 | Diagnostics, logs, and process helpers | `boot_profile_test.py`, `crash_catch_test.py`, `crash_ledger_test.py`, `diag_state_readers_test.py`, `diag_state_test.py`, `machine_load_test.py`, `proc_timeline_test.py`, `pump_ms_test.py`, `run_watchdog_test.py`, `stream_gaps_test.py`, `stream_kinds_test.py` |
-| Mod/runtime and presentation tooling | `gen_boundary_recorder_test.py`, `idle_repair_probe_test.py`, `menu_diff_test.py`, `motion_track_test.py`, `motion_watch_test.py`, `presentation_compare_test.py`, `route_continuity_test.py`, `tune_test.py` |
-| Native observatory/source analysis | `native_byte_classify_test.py`, `native_decompile_export_test.py`, `native_defect_repair_test.py`, `native_name_evidence_test.py`, `native_observatory_anchor_admission_test.py`, `native_observatory_anchor_test.py`, `native_observatory_archive_test.py`, `native_observatory_campaign_test.py`, `native_observatory_command_recorder_test.py`, `native_observatory_compare_test.py`, `native_observatory_ghidra_smoke_test.py`, `native_observatory_headless_test.py`, `native_observatory_icall_map_test.py`, `native_observatory_identity_test.py`, `native_observatory_inventory_test.py`, `native_observatory_normalization_test.py`, `native_observatory_preflight_test.py`, `native_observatory_schema_test.py`, `native_observatory_source_guards_test.py`, `native_observatory_toolchain_test.py` |
-| Native/game data inspection | `game_decompile_inventory_test.py`, `gc_heap_test.py`, `gc_watch_test.py`, `jazz_dump_test.py`, `sacs_names_test.py`, `sacs_picks_test.py`, `sacs_random_test.py`, `sacs_timing_test.py`, `ts3src_test.py`, `ts3w_test.py`, `ts3_view_test.py` |
-| Code comparison, corpus, and mapping | `decompile_lane_test.py`, `loop_variant_table_test.py`, `managed_decompile_recover_test.py`, `managed_recompile_test.py`, `seam_map_test.py`, `simnav_export_test.py`, `sim_act_test.py`, `sim_compare_test.py` |
-| Session, trace, and replay tools | `arms_lib_test.py`, `arms_values_test.py`, `arm_readout_test.py`, `crash_ledger_test.py`, `diag_state_test.py`, `rejection_relay_probe_test.py`, `replay_check_test.py`, `rig_cargo_test.py`, `rig_build_test.py`, `session_factor_test.py`, `stack_claim_test.py`, `stack_who_test.py`, `stackctl_pid_test.py` |
+| Mod/runtime and presentation tooling | `gen_boundary_recorder_test.py`, `idle_repair_probe_test.py`, `menu_diff_test.py`, `motion_watch_test.py`, `presentation_compare_test.py`, `route_continuity_test.py`, `tune_test.py` |
+| Native observatory/source analysis | `native_observatory_anchor_admission_test.py`, `native_observatory_anchor_test.py`, `native_observatory_archive_test.py`, `native_observatory_campaign_test.py`, `native_observatory_command_recorder_test.py`, `native_observatory_compare_test.py`, `native_observatory_ghidra_smoke_test.py`, `native_observatory_headless_test.py`, `native_observatory_icall_map_test.py`, `native_observatory_identity_test.py`, `native_observatory_inventory_test.py`, `native_observatory_normalization_test.py`, `native_observatory_preflight_test.py`, `native_observatory_schema_test.py`, `native_observatory_source_guards_test.py`, `native_observatory_toolchain_test.py` |
+| Native/game data inspection | `gc_heap_test.py`, `gc_watch_test.py`, `jazz_dump_test.py`, `sacs_names_test.py`, `sacs_picks_test.py`, `sacs_random_test.py`, `sacs_timing_test.py`, `ts3src_test.py`, `ts3w_test.py`, `ts3_view_test.py` |
+| Code comparison, corpus, and mapping | `decompile_lane_test.py`, `loop_variant_table_test.py`, `managed_recompile_test.py`, `seam_map_test.py`, `simnav_export_test.py`, `sim_act_test.py`, `sim_compare_test.py` |
+| Session, trace, and replay tools | `arms_lib_test.py`, `crash_ledger_test.py`, `diag_state_test.py`, `rejection_relay_probe_test.py`, `replay_check_test.py`, `rig_cargo_test.py`, `rig_build_test.py`, `stack_claim_test.py`, `stack_who_test.py`, `stackctl_pid_test.py` |
 | Rust/kernel workflow fixtures | Data-driven suites also exercise preflight gating, archive admission, catalog/schema validation, mapping queries, reproducibility, managed/native inventory, registration, and scenario campaigns. Their module-level tests run through the same pytest command; use the focused files under `scripts/` when changing those utilities. |
-| Miscellaneous structured data/notebook helpers | `notebook_knowledge_test.py`, `notebook_sync_test.py`, `build_slot_test.py`, `gc_heap_test.py`, `gc_watch_test.py`, `arm_readout_test.py`, `arms_lib_test.py`, `arms_values_test.py` |
+| Miscellaneous structured data/notebook helpers | `notebook_knowledge_test.py`, `notebook_sync_test.py`, `build_slot_test.py`, `gc_heap_test.py`, `gc_watch_test.py`, `arms_lib_test.py` |
 
 The table is grouped by likely debugging entry point, not by dependency or test-order
 guarantee. A shared module can appear in more than one topic; run `scripts/dev.py test` for
@@ -184,16 +184,16 @@ are concrete entry points:
 | Public bridge CLI | `bridgectl_test.py`, `bridge_record_replies_test.py` | Argument parsing and recorded reply handling. |
 | Sidecar build and availability | `sidecar_test.py`, `simlink_offline_gates_test.py` | Build command behavior and safe no-sidecar paths. |
 | Save inspection and persistence | `saves_test.py`, `persist_cycle_test.py`, `dbpf_layout_test.py`, `dbpf_grep_test.py` | Save folder/index boundaries and repeatable read/diff results. |
-| Households/inventory/object data | `household_read_test.py`, `inventory_diff_test.py`, `object_diff_test.py` | Structured extraction and comparison helpers. |
+| Households/inventory/object data | `household_read_test.py`, `object_diff_test.py` | Structured extraction and comparison helpers. |
 | State diagnosis | `diag_state_test.py`, `diag_state_readers_test.py`, `probe_check_test.py` | State report parsing and diagnostic checks. |
 | Session/client utilities | `simctl_test.py`, `client_pick_test.py`, `compare_client_test.py`, `join_fingerprint_test.py` | Client/session input and comparison helpers. |
 | Scenarios and test harnesses | `scenarios_test.py`, `tester_kit_test.py`, `quick_loop_test.py` | Scenario metadata and harness behavior. |
 | Native evidence/source gates | `native_observatory_preflight_test.py`, `native_observatory_schema_test.py`, `native_observatory_source_guards_test.py`, `native_observatory_identity_test.py` | Admission, schema, source-safety and identity checks. |
-| Native data helpers | `native_byte_classify_test.py`, `native_name_evidence_test.py`, `native_defect_repair_test.py`, `native_decompile_export_test.py` | Normalized evidence and helper outputs. |
+| Native data helpers |  | Normalized evidence and helper outputs. |
 | Process and timing diagnostics | `proc_timeline_test.py`, `machine_load_test.py`, `pump_ms_test.py`, `run_watchdog_test.py` | Time-series extraction and process monitoring. |
-| Routing/presentation diagnostics | `route_continuity_test.py`, `presentation_compare_test.py`, `motion_track_test.py`, `motion_watch_test.py` | Presentation and route comparison tools. |
+| Routing/presentation diagnostics | `route_continuity_test.py`, `presentation_compare_test.py`, `motion_watch_test.py` | Presentation and route comparison tools. |
 | Protocol/replay diagnostics | `replay_check_test.py`, `stream_gaps_test.py`, `stream_kinds_test.py`, `rejection_relay_probe_test.py` | Event sequence gaps, type counts, replay and rejection parsing. |
-| Managed assembly tooling | `managed_decompile_recover_test.py`, `managed_recompile_test.py`, `reference_assembly_test.py` | Metadata extraction/recompile helper behavior. |
+| Managed assembly tooling | `managed_recompile_test.py`, `reference_assembly_test.py` | Metadata extraction/recompile helper behavior. |
 | Reports and local utilities | `crash_ledger_test.py`, `crash_catch_test.py`, `boot_profile_test.py`, `run_watchdog_test.py` | Report aggregation and startup/process probes. |
 | Developer infrastructure | `dev_test.py`, `dotnet_warnings_test.py`, `build_slot_test.py`, `fork_builder_test.py` | The developer runner and build helper contracts. |
 | Notebook and text processing | `notebook_knowledge_test.py`, `notebook_sync_test.py` | Input indexing and synchronization. |
@@ -233,15 +233,15 @@ Python modules under `scripts/`; invoke each with `python -m pytest scripts/<mod
 
 | Tool family | Test modules |
 |---|---|
-| Arm/trace value readers | `arm_readout_test.py`, `arms_lib_test.py`, `arms_values_test.py`, `motion_track_test.py`, `proc_timeline_test.py` |
+| Arm/trace value readers | `arms_lib_test.py`, `proc_timeline_test.py` |
 | Recording and reply parsers | `bridge_record_replies_test.py`, `crash_ledger_test.py`, `stream_gaps_test.py`, `stream_kinds_test.py` |
-| DBPF, export and package inspection | `dbpf_grep_test.py`, `dbpf_layout_test.py`, `game_decompile_inventory_test.py`, `jazz_dump_test.py`, `reference_assembly_test.py` |
+| DBPF, export and package inspection | `dbpf_grep_test.py`, `dbpf_layout_test.py`, `jazz_dump_test.py`, `reference_assembly_test.py` |
 | Installation and mod source tools | `install_nointro_test.py`, `mod_sources_test.py`, `mod_catch_test.py`, `fork_builder_test.py` |
-| Network/session diagnostics | `join_race_watch_test.py`, `join_fingerprint_test.py`, `rejection_relay_probe_test.py`, `session_factor_test.py`, `simctl_test.py` |
+| Network/session diagnostics | `join_fingerprint_test.py`, `rejection_relay_probe_test.py`, `simctl_test.py` |
 | Build and runtime instrumentation | `boot_profile_test.py`, `machine_load_test.py`, `pump_ms_test.py`, `run_watchdog_test.py`, `dotnet_warnings_test.py` |
 | Native boundary parsers | `sacs_names_test.py`, `sacs_picks_test.py`, `sacs_random_test.py`, `sacs_timing_test.py`, `gc_heap_test.py`, `gc_watch_test.py` |
-| Data mapping and extraction | `managed_decompile_recover_test.py`, `managed_recompile_test.py`, `native_observatory_icall_map_test.py`, `native_observatory_inventory_test.py`, `simnav_export_test.py` |
-| Policy/report comparisons | `compare_client_test.py`, `inventory_diff_test.py`, `object_diff_test.py`, `presentation_compare_test.py`, `route_continuity_test.py` |
+| Data mapping and extraction | `managed_recompile_test.py`, `native_observatory_icall_map_test.py`, `native_observatory_inventory_test.py`, `simnav_export_test.py` |
+| Policy/report comparisons | `compare_client_test.py`, `object_diff_test.py`, `presentation_compare_test.py`, `route_continuity_test.py` |
 | State and persistence readers | `diag_state_readers_test.py`, `household_read_test.py`, `persist_cycle_test.py`, `saves_test.py`, `ts3_view_test.py` |
 | Local harnesses | `quick_loop_test.py`, `tester_kit_test.py`, `scenarios_test.py`, `build_slot_test.py` |
 | Supporting repository checks | `check_docs_test.py`, `doc_paths_test.py`, `dev_test.py`, `stack_claim_test.py`, `stack_who_test.py`, `stackctl_pid_test.py` |
