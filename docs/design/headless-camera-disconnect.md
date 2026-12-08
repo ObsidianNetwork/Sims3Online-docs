@@ -1,9 +1,10 @@
 # Design: headless server and camera disconnect
 
-**Status: design synthesis with a named evidence gap.** This page collects what the repository
-already establishes about running the authoritative game with no player watching it, and states
-the invariant the design must keep. The parts that depend on a native-engine seam study are
-marked **Open** and must not be treated as established until that study lands here.
+**Status: design synthesis plus engine-seam findings.** This page collects what the repository
+establishes about running the authoritative game with no player watching it, states the invariant
+the design must keep, and records the engine-seam study's findings with an evidence level on each
+(see [seam study results](#seam-study-results)). Proposed seams are not implemented, and one
+camera-to-level-of-detail question remains not established.
 
 ## The problem
 
@@ -90,28 +91,53 @@ The server camera appears in none of the three decisions.
    nothing. Per-client camera state never travels to the server and never selects what the
    server publishes.
 
-## Open: engine seam study
+## Seam study results
 
-The managed layer shows a camera that can tether to lots and follow objects, and a level-of-detail
-interest position. Whether engine-side level of detail, lot streaming, autonomy fidelity or
-object visibility consult that camera position (so that an unwatched lot loses fidelity while a
-claimed Sim is acting on it) is a native question. The managed source does not settle it, and the
-interest policy deliberately does not model it. A dedicated engine-seam study is in progress; this
-page gets its findings, with the seam named and the evidence level stated, before any of these are
-treated as true:
+An engine-seam study of the camera and render loop has reported its findings. Evidence levels are
+stated per item: **decompile** means read from the managed engine source and checked against it
+for this page; **study** means a runtime or native finding from the seam study, recorded here
+without native addresses and not independently re-run for this page; **proposed** means a design
+choice, not an observation.
 
-- which engine decisions read the camera's position, target or level-of-detail interest position;
-- whether those decisions can be fed a claim-derived position instead (one seam) or must be
-  overridden (one native row), and what a headless server must pin to keep claimed lots at full
-  fidelity;
-- whether the server needs to drive its single active lot from claims so engine consumers of
-  `ActiveLotChanged` see a stable, valid lot, and how that interacts with multiple claimed lots;
-- whether the managed camera wrapper can report a frustum (the road-placement view input has no
-  such source today, which is why its on-screen test is documented as having no view).
+### Managed seams
 
-Until then the safe reading is the evidence in the table above: presentation and walking are
-camera-independent, scope and delivery are claim-driven, and level-of-detail behaviour under an
-unwatched camera is **not established**.
+| Finding | Level | Consequence |
+|---|---|---|
+| `Camera.StartUp` registers the game's camera object, hooks camera callbacks on the static controller and subscribes `Camera.OnSelectedSimChanged` to the Sim-selected event. That handler moves the camera to the selected Sim (`FocusOnSim`) when the selection crosses households | decompile | Selecting a Sim on the server moves the server camera. A server must not depend on selection for anything a player can observe, and the camera move is wasted work on a headless host |
+| The camera surface is `Sims3.SimIFace.ICameraController`, a swappable engine interface like the others the recorders wrap | decompile | **Proposed seam:** wrap it with a recorder-style null implementation (`NullCameraController`) on the server, and swap `Camera.StartUp` and `Camera.OnSelectedSimChanged` so no camera object or selection-driven camera move exists. This is one seam for every producer of a camera request, not a guard at each call site |
+| `LotManager.OnActiveLotChanged` reads `Sim.ActiveActor` and household state unguarded when a lot becomes or stops being active | decompile | Clearing the active actor or active lot is not a safe way to "have none": lot and household code dereferences them |
+| Nulling the active actor or lot collapses autonomy and motive handling and raises null-reference failures in lot-site code | study | Keep **one sentinel anchor** (one lot, Sim and household) as the engine's required active triple. It is an engine placeholder, not a player's lot, and by the invariant no client-visible result may depend on it |
+| Multi-lot level of detail is already expressible without the camera: claimed lots go through the simulation-scope hook (fork) and the world seam's detail priority (`World.LotSetDetailPriority` with the player-Sim priority is already used by the walk code) | decompile (mod and managed API) | **Proposed:** drive per-lot detail and simulation from claims through `SimScopeHook` and the `IWorld` recorder (`WorldRecorder.IsObjectOnScreen` and `WorldRecorder.LotSetDetailPriority`), so the single sentinel lot never limits how many claimed lots run at full fidelity |
+
+### Engine culling and the render loop
+
+| Finding | Level | Consequence |
+|---|---|---|
+| The route follower's on-screen check and the render-side pose evaluation cull on the camera; the sim-thread rig pose and animation-state updates do not | study | Animation *state* is camera-independent; visible *pose* work is not. This supports recording at the animation seams (state machines, clips) and explains why the on-screen override in the table above is needed for walking |
+| `SIMLINK_NOPRESENT=1` with `SIMLINK_NOIDLE=1`, or with a focused window, can leave the main loop without a pacer because the present was the loop's wait | study | **Proposed:** a pacer that is safe in the foreground, owned by the same switch, so skipping the present never turns the main thread into a spin. Until it exists, keep the existing rule: do not combine them |
+| `ServerSceneDraw` (`render.scene-draw-off`) stops the 3D draw jobs while the sim service and character builds stay alive | study | Consistent with the existing server scene-draw switch; no change |
+| A lost Direct3D 9 device freezes `GameClock` (zero time step, `dt = 0`) | study | A headless host must never present a lost device to the clock; keep the device state healthy or the sim stops advancing |
+| The stock headless fake device returns `E_NOTIMPL` for texture, vertex-buffer and render-target creation, which blocks character (`SimBuilder` / CAS) builds | study | A headless host needs either stubs for those creations or a working software/headless-compositor device (see below); the no-present row alone does not make builds work |
+
+### Linux and Wine headless host
+
+For Linux hosts running Wine (unified WoW64), the study found that `gamescope --backend headless`
+and DXVK together give the game a working Direct3D 9 device without a physical display, with
+`WINEDLLOVERRIDES="wininet=n,b;d3d9=n,b;dxgi=n,b"` so the intended DLLs load cleanly. This is the
+environment setting the headless host builder should apply (`HeadlessSims3Host.BuildHostStartInfo`).
+It is an environment recipe for supported Linux/Wine hosts, not a change to the simulation, and it
+is **study**-level until a Linux/Wine smoke run records it.
+
+### What this settles, and what it does not
+
+Settled by decompile: the camera and active-lot singletons, the selection-driven camera move, the
+unguarded active-lot handler, and the existing claim-driven detail call. Proposed, one seam each:
+a null camera controller with the two swaps, a sentinel anchor, claim-driven lot detail through
+the scope hook and world seam, and a foreground-safe pacer. Still **not established**: that every
+engine level-of-detail or streaming decision consults the camera (only the on-screen and render
+culling above are reported), and that a long run with the server camera on a different lot from a
+claimed Sim's action matches the camera-on-household run. Until a scenario shows the latter, treat
+camera-independence of level of detail as a design requirement with its check pending.
 
 ## Verification
 
