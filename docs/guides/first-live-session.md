@@ -82,7 +82,7 @@ $simName = Read-Host 'Name of the claimed Sim'
 python scripts/sim_compare.py $simName
 ```
 
-Confirm that both games show the Sim in the same world with a comparable position and posture. Use `python scripts/simctl.py --endpoint $publicEndpoint sims` to check the claim before a player-input exercise.
+Confirm that both games show the Sim in the same world with a comparable position and posture. `sim_compare.py` supports `--travel-policy` (`auto`, `adaptive`, `dual_canary`, `settle_guard`, `always_active`, `off`), hot-reloaded without restarts through `scripts/travel_compare_policy.py` (`--status`, `--set`, `--reset-learned`, `--config`, `--learned`) to separate pure travel arrival parity from passer-by social handoffs while learning settle timings from telemetry. Use `python scripts/simctl.py --endpoint $publicEndpoint sims` to check the claim before a player-input exercise.
 
 ## Verified session
 
